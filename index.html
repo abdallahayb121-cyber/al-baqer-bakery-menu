@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فرن ومعجنات الباقر | منيو</title>
+<meta name="theme-color" content="#7b1c15">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6eedf;--card:#fffaf0;--maroon:#7b1c15;--maroon2:#5e130e;--gold:#c8943a;--ink:#3a2a22;--mute:#8a7566;--line:#e7d9bf}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Cairo',sans-serif;color:var(--ink);padding-bottom:110px;min-height:100vh;
+background-color:var(--bg);
+background-image:
+ radial-gradient(ellipse 90% 40% at 50% 0%,rgba(200,148,58,.22),transparent 70%),
+ radial-gradient(ellipse 80% 35% at 50% 100%,rgba(123,28,21,.10),transparent 70%),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='none' stroke='%23c8943a' stroke-opacity='.16' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M45 70V38'/%3E%3Cpath d='M45 38c-6-3-7-9-5-13 5 2 7 8 5 13zM45 38c6-3 7-9 5-13-5 2-7 8-5 13z'/%3E%3Cpath d='M45 52c-6-3-8-8-6-12 5 2 8 7 6 12zM45 52c6-3 8-8 6-12-5 2-8 7-6 12z'/%3E%3C/g%3E%3C/svg%3E");
+background-attachment:fixed,fixed,scroll}
+.hero{text-align:center;padding:10px 16px 0}
+.hero img{width:min(300px,70vw);display:block;margin:0 auto}
+.hero p{color:var(--mute);font-size:15px;margin-top:-8px}
+.divider{display:flex;align-items:center;gap:12px;max-width:560px;margin:22px auto 8px;padding:0 20px}
+.divider:before,.divider:after{content:"";flex:1;height:2px;background:var(--gold);opacity:.6}
+.divider h2{font-family:'Reem Kufi',sans-serif;color:var(--maroon);font-size:26px;white-space:nowrap}
+main{max-width:620px;margin:0 auto;padding:0 16px}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:10px;box-shadow:0 2px 0 rgba(200,148,58,.15)}
+.ph{width:76px;height:76px;border-radius:12px;object-fit:cover;flex:none;background:#fff}
+.info{flex:1}
+.info b{display:block;font-size:18px;font-weight:700;color:var(--maroon2)}
+.info small{color:var(--mute);font-size:13px}
+.price{color:var(--gold);font-weight:800;font-size:15px;margin-top:2px}
+.price span{font-weight:600;font-size:12px;color:var(--mute)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:36px;height:36px;border-radius:50%;border:2px solid var(--maroon);background:#fff;color:var(--maroon);font-size:22px;font-weight:700;line-height:1;cursor:pointer;font-family:inherit}
+.qty button.plus{background:var(--maroon);color:#fff}
+.qty button:active{transform:scale(.92)}
+.qty .n{min-width:22px;text-align:center;font-weight:800;font-size:18px}
+.qty.zero .minus,.qty.zero .n{visibility:hidden}
+.cartbar{position:fixed;inset-inline:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%);display:none;z-index:5}
+.cartbar.show{display:block}
+.cartbar button{width:100%;max-width:620px;margin:auto;display:flex;justify-content:space-between;align-items:center;background:var(--maroon);color:#fff;border:0;border-radius:16px;padding:16px 20px;font:700 17px 'Cairo';cursor:pointer;box-shadow:0 8px 22px rgba(123,28,21,.35)}
+.modal{position:fixed;inset:0;background:rgba(40,15,10,.55);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.modal.show{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px 26px}
+.sheet h3{font-family:'Reem Kufi';color:var(--maroon);font-size:24px;display:flex;justify-content:space-between;align-items:center}
+.sheet h3 button{background:none;border:0;font-size:28px;color:var(--mute);cursor:pointer}
+.line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:16px}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:19px;color:var(--maroon);padding:14px 0 6px}
+.seg{display:flex;gap:8px;margin:12px 0}
+.seg label{flex:1;text-align:center;padding:11px;border:2px solid var(--line);border-radius:12px;font-weight:700;cursor:pointer;background:#fff}
+.seg input{display:none}
+.seg input:checked+span{color:#fff}
+.seg label:has(input:checked){background:var(--maroon);border-color:var(--maroon);color:#fff}
+.field{width:100%;padding:13px 14px;margin-top:8px;border:2px solid var(--line);border-radius:12px;font:600 16px 'Cairo';background:#fff;color:var(--ink);direction:rtl}
+.field:focus{outline:0;border-color:var(--gold)}
+.send{width:100%;margin-top:14px;background:#1fa855;color:#fff;border:0;border-radius:14px;padding:16px;font:800 18px 'Cairo';cursor:pointer;display:flex;gap:10px;justify-content:center;align-items:center}
+.err{color:#b3261e;font-size:14px;margin-top:6px;display:none}
+footer{text-align:center;color:var(--mute);font-size:13px;margin:30px 0 10px}
+footer a{color:var(--maroon);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img src="logo.png" alt="فرن ومعجنات الباقر">
+  <p>اختر طلبك وأرسله مباشرة عبر واتساب</p>
+</header>
+
+<main>
+  <div class="divider"><h2>المناقيش</h2></div>
+  <div id="manakish"></div>
+  <div class="divider"><h2>البيتزا</h2></div>
+  <div id="pizza"></div>
+</main>
+
+<footer>للطلب والاستفسار: <a href="tel:+96181755154" dir="ltr">+961 81 755 154</a><br>الأسعار بالليرة اللبنانية<br><small>صورة البيتزا من ويكيميديا كومنز: <a href="https://commons.wikimedia.org/wiki/File:Sausage_pizza.jpg">Sausage pizza</a> (Public domain)</small></footer>
+
+<div class="cartbar" id="bar"><button onclick="openCart()"><span>🛒 مراجعة الطلب (<span id="cnt">0</span>)</span><span id="barTotal"></span></button></div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeCart()">
+  <div class="sheet">
+    <h3>طلبك <button onclick="closeCart()" aria-label="إغلاق">×</button></h3>
+    <div id="lines"></div>
+    <div class="total"><span>المجموع</span><span id="total"></span></div>
+    <button class="send" onclick="send()">تأكيد الطلب وإرساله عبر واتساب</button>
+  </div>
+</div>
+
+<script>
+const PHONE="96181755154";
+const ITEMS=[
+ {id:1,g:"manakish",n:"زعتر",p:75000,img:"zaatar.jpg"},
+ {id:2,g:"manakish",n:"جبنة",p:200000,img:"cheese.jpg"},
+ {id:3,g:"manakish",n:"لحمة",p:200000},
+ {id:4,g:"manakish",n:"جبنة وزعتر",p:150000,img:"zaatar_cheese.jpg"},
+ {id:5,g:"manakish",n:"كشك",p:200000},
+ {id:6,g:"manakish",n:"سجق",p:250000},
+ {id:7,g:"manakish",n:"مارتديلا",p:250000},
+ {id:9,g:"manakish",n:"بندورة وبصل",p:150000},
+ {id:10,g:"pizza",n:"بيتزا مارتديلا",p:500000,d:"حجم واحد"},
+ {id:11,g:"pizza",n:"بيتزا سجق",p:500000,d:"حجم واحد",img:"pizza_sausage.jpg"},
+ {id:12,g:"pizza",n:"بيتزا خضرة",p:500000,d:"حجم واحد"}
+];
+const cart={};
+const fmt=n=>n.toLocaleString("en-US")+" ل.ل";
+const $=id=>document.getElementById(id);
+function render(){
+  for(const g of ["manakish","pizza"]) $(g).innerHTML=ITEMS.filter(i=>i.g===g).map(i=>`
+   <div class="item">${i.img?`<img class="ph" src="${i.img}" alt="${i.n}" loading="lazy">`:""}<div class="info"><b>${i.n}</b>${i.d?`<small>${i.d}</small>`:""}<div class="price">${i.p.toLocaleString("en-US")} <span>ل.ل</span></div></div>
+   <div class="qty ${cart[i.id]?"":"zero"}"><button class="plus" onclick="chg(${i.id},1)" aria-label="زيادة">+</button><span class="n">${cart[i.id]||0}</span><button class="minus" onclick="chg(${i.id},-1)" aria-label="نقصان">−</button></div></div>`).join("");
+  const list=ITEMS.filter(i=>cart[i.id]);
+  const count=list.reduce((s,i)=>s+cart[i.id],0), tot=list.reduce((s,i)=>s+cart[i.id]*i.p,0);
+  $("cnt").textContent=count;$("barTotal").textContent=fmt(tot);$("total").textContent=fmt(tot);
+  $("bar").classList.toggle("show",count>0);
+  $("lines").innerHTML=list.map(i=>`<div class="line"><span>${cart[i.id]} × ${i.n}</span><b>${fmt(cart[i.id]*i.p)}</b></div>`).join("");
+  if(!count)closeCart();
+}
+function chg(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];render()}
+function openCart(){$("modal").classList.add("show")}
+function closeCart(){$("modal").classList.remove("show")}
+function send(){
+  const list=ITEMS.filter(i=>cart[i.id]);
+  if(!list.length)return;
+  const tot=list.reduce((s,i)=>s+cart[i.id]*i.p,0);
+  let m="*طلب جديد - فرن ومعجنات الباقر*\n\n";
+  m+=list.map(i=>`• ${cart[i.id]} × ${i.n} = ${fmt(cart[i.id]*i.p)}`).join("\n");
+  m+=`\n\n*المجموع:* ${fmt(tot)}`;
+  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(m)}`,"_blank");
+}
+render();
+</script>
+</body>
+</html>

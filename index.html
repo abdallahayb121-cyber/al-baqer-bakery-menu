@@ -72,9 +72,11 @@ footer a{color:var(--maroon);font-weight:700;text-decoration:none}
   <div id="manakish"></div>
   <div class="divider"><h2>البيتزا</h2></div>
   <div id="pizza"></div>
+  <div class="divider"><h2>المشروبات</h2></div>
+  <div id="drinks"></div>
 </main>
 
-<footer>للطلب والاستفسار: <a href="tel:+96181755154" dir="ltr">+961 81 755 154</a><br>الأسعار بالليرة اللبنانية<br><small>صورة البيتزا من ويكيميديا كومنز: <a href="https://commons.wikimedia.org/wiki/File:Sausage_pizza.jpg">Sausage pizza</a> (Public domain)</small></footer>
+<footer>للطلب والاستفسار: <a href="tel:+96181755154" dir="ltr">+961 81 755 154</a><br>الأسعار بالليرة اللبنانية</footer>
 
 <div class="cartbar" id="bar"><button onclick="openCart()"><span>🛒 مراجعة الطلب (<span id="cnt">0</span>)</span><span id="barTotal"></span></button></div>
 
@@ -98,22 +100,27 @@ const ITEMS=[
  {id:6,g:"manakish",n:"سجق",p:250000,img:"sujuk.jpg"},
  {id:7,g:"manakish",n:"مارتديلا",p:250000},
  {id:9,g:"manakish",n:"بندورة وبصل",p:150000},
- {id:10,g:"pizza",n:"بيتزا مارتديلا",p:500000,d:"حجم واحد"},
+ {id:10,g:"pizza",n:"بيتزا مارتديلا",p:500000,d:"حجم واحد",img:"pizza_mortadella.jpg"},
  {id:11,g:"pizza",n:"بيتزا سجق",p:500000,d:"حجم واحد",img:"pizza_sausage.jpg"},
- {id:12,g:"pizza",n:"بيتزا خضرة",p:500000,d:"حجم واحد"}
+ {id:13,g:"drinks",n:"مي",p:50000},
+ {id:14,g:"drinks",n:"بيبسي",p:100000},
+ {id:15,g:"drinks",n:"سفن أب",p:100000},
+ {id:17,g:"drinks",n:"ميرندا",p:100000},
+ {id:16,g:"drinks",n:"عصير بونجيس",p:30000},
+ {id:12,g:"pizza",n:"بيتزا خضرة",p:500000,d:"حجم واحد",img:"veg.jpg"}
 ];
 const cart={};
 const fmt=n=>n.toLocaleString("en-US")+" ل.ل";
 const $=id=>document.getElementById(id);
 function render(){
-  for(const g of ["manakish","pizza"]) $(g).innerHTML=ITEMS.filter(i=>i.g===g).map(i=>`
-   <div class="item">${i.img?`<img class="ph" src="${i.img}" alt="${i.n}" loading="lazy">`:""}<div class="info"><b>${i.n}</b>${i.d?`<small>${i.d}</small>`:""}<div class="price">${i.p.toLocaleString("en-US")} <span>ل.ل</span></div></div>
+  for(const g of ["manakish","pizza","drinks"]) $(g).innerHTML=ITEMS.filter(i=>i.g===g).map(i=>`
+   <div class="item">${i.img?`<img class="ph" src="${i.img}" alt="${i.n}" loading="lazy">`:""}<div class="info"><b>${i.n}</b>${i.d?`<small>${i.d}</small>`:""}<div class="price">${i.p?i.p.toLocaleString("en-US")+" <span>ل.ل</span>":"<span>السعر حسب التسعيرة</span>"}</div></div>
    <div class="qty ${cart[i.id]?"":"zero"}"><button class="plus" onclick="chg(${i.id},1)" aria-label="زيادة">+</button><span class="n">${cart[i.id]||0}</span><button class="minus" onclick="chg(${i.id},-1)" aria-label="نقصان">−</button></div></div>`).join("");
   const list=ITEMS.filter(i=>cart[i.id]);
-  const count=list.reduce((s,i)=>s+cart[i.id],0), tot=list.reduce((s,i)=>s+cart[i.id]*i.p,0);
+  const count=list.reduce((s,i)=>s+cart[i.id],0), tot=list.reduce((s,i)=>s+cart[i.id]*(i.p||0),0);
   $("cnt").textContent=count;$("barTotal").textContent=fmt(tot);$("total").textContent=fmt(tot);
   $("bar").classList.toggle("show",count>0);
-  $("lines").innerHTML=list.map(i=>`<div class="line"><span>${cart[i.id]} × ${i.n}</span><b>${fmt(cart[i.id]*i.p)}</b></div>`).join("");
+  $("lines").innerHTML=list.map(i=>`<div class="line"><span>${cart[i.id]} × ${i.n}</span><b>${i.p?fmt(cart[i.id]*i.p):""}</b></div>`).join("");
   if(!count)closeCart();
 }
 function chg(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];render()}
@@ -122,9 +129,9 @@ function closeCart(){$("modal").classList.remove("show")}
 function send(){
   const list=ITEMS.filter(i=>cart[i.id]);
   if(!list.length)return;
-  const tot=list.reduce((s,i)=>s+cart[i.id]*i.p,0);
+  const tot=list.reduce((s,i)=>s+cart[i.id]*(i.p||0),0);
   let m="*طلب جديد - فرن ومعجنات الباقر*\n\n";
-  m+=list.map(i=>`• ${cart[i.id]} × ${i.n} = ${fmt(cart[i.id]*i.p)}`).join("\n");
+  m+=list.map(i=>`• ${cart[i.id]} × ${i.n}${i.p?" = "+fmt(cart[i.id]*i.p):""}`).join("\n");
   m+=`\n\n*المجموع:* ${fmt(tot)}`;
   window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(m)}`,"_blank");
 }
